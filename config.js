@@ -7,7 +7,7 @@
  */
 
 window.SITE_CONFIG = {
-  brandName: "Giladitas_3D",
+  brandName: "Giladitas3D",
   brandSuffix: "",
   brandLogo: "assets/logo-giladitas-3d.webp",
   siteUrl: "https://giladitas3d.com.ar",
