@@ -1109,6 +1109,24 @@ textarea {
   box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.16);
 }
 
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-dim);
+}
+
+.form-field select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.form-field input:-webkit-autofill,
+.form-field input:-webkit-autofill:hover,
+.form-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0px 1000px #0f141e inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .form-field textarea {
   resize: vertical;
   min-height: 92px;
