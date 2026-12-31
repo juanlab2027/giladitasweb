@@ -42,7 +42,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
 
     <script type="application/ld+json">
       {
@@ -450,6 +450,67 @@
           <div class="faq-list" id="faqList"></div>
         </div>
       </section>
+
+      <!-- ================= NEWSLETTER ================= -->
+      <section id="newsletter" class="section">
+        <div class="container">
+          <div class="newsletter-card">
+            <div class="newsletter-copy">
+              <span class="eyebrow">Newsletter del taller · 10% OFF</span>
+              <h2 class="section-title">Sumate a la lista y enterate primero de lo nuevo</h2>
+              <p class="section-sub">
+                Recibí lanzamientos del taller, promos exclusivas y un
+                <strong>10% OFF en tu primer pedido</strong>. Elegí qué te interesa y te mandamos solo lo que te sirve.
+              </p>
+              <ul class="newsletter-perks">
+                <li>Lanzamientos de muñecos, autos y deco antes que en redes</li>
+                <li>Ideas y packs especiales para comercios (NFC + QR y cartelería LED)</li>
+                <li>Cero spam — te podés dar de baja en 1 clic cuando quieras</li>
+              </ul>
+            </div>
+
+            <form
+              id="newsletterForm"
+              class="newsletter-form"
+              method="POST"
+              action="https://702e97ab.sibforms.com/serve/MUIFADdt1fY7QRPUIe-o-0MDKalHxC-71AUAsmqgLtrNT60pqRVfz64IenGqjgXlSv8W0Dqr1uzBOhix9zAQbP9E5eSKEG-xZkGb1roSUSCBsJeoCTSXnlS73GENKlpGYZSZEiMlHe9WSSg7soo7MMiIN72RFKHhaTXQ6-cq8hmVWLPK-nHAauzZjZtvacKZ_XtsekzWztmp_g-0kw=="
+              novalidate
+            >
+              <div class="field">
+                <label for="nlName">Tu nombre (opcional)</label>
+                <input id="nlName" name="NOMBRE" type="text" placeholder="Ej: Martín" autocomplete="given-name" />
+              </div>
+
+              <div class="field">
+                <label for="nlEmail">Tu email *</label>
+                <input id="nlEmail" name="EMAIL" type="email" placeholder="tu@email.com" autocomplete="email" required />
+              </div>
+
+              <div class="field">
+                <label for="nlInterest">¿Qué te interesa más? *</label>
+                <select id="nlInterest" name="INTERES" required>
+                  <option value="B2C_Personal">Coleccionables, deco y regalos</option>
+                  <option value="B2B_Comercios">Comercios / Emprendedores (NFC, LED, logos)</option>
+                  <option value="Ambos">Ambos — todo lo del taller</option>
+                </select>
+              </div>
+
+              <input type="text" name="email_address_check" value="" class="nl-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <input type="hidden" name="locale" value="es" />
+
+              <button type="submit" id="nlSubmitBtn" class="btn btn-primary nl-submit">
+                Quiero mi 10% OFF
+              </button>
+
+              <p class="nl-footnote">
+                Al suscribirte aceptás recibir novedades de Giladitas3D desde info@giladitas3d.com.ar.
+              </p>
+
+              <div id="newsletterStatus" class="newsletter-status" hidden aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- ================= FOOTER ================= -->
@@ -486,6 +547,7 @@
               <li><a href="#proceso">Cómo trabajamos</a></li>
               <li><a href="#presupuesto">Pedir presupuesto</a></li>
               <li><a href="#faq">Preguntas frecuentes</a></li>
+              <li><a href="#newsletter">Newsletter (10% OFF)</a></li>
             </ul>
           </div>
 
@@ -580,7 +642,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="config.js?v=16"></script>
-    <script src="app.js?v=14"></script>
+    <script src="config.js?v=17"></script>
+    <script src="app.js?v=15"></script>
   </body>
 </html>
