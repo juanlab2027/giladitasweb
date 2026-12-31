@@ -42,6 +42,15 @@ window.SITE_CONFIG = {
     countOncePerSession: true,
   },
 
+  // Newsletter conectada a Brevo (segmentación B2B / B2C desde el formulario web)
+  newsletter: {
+    enabled: true,
+    actionUrl:
+      "https://702e97ab.sibforms.com/serve/MUIFADdt1fY7QRPUIe-o-0MDKalHxC-71AUAsmqgLtrNT60pqRVfz64IenGqjgXlSv8W0Dqr1uzBOhix9zAQbP9E5eSKEG-xZkGb1roSUSCBsJeoCTSXnlS73GENKlpGYZSZEiMlHe9WSSg7soo7MMiIN72RFKHhaTXQ6-cq8hmVWLPK-nHAauzZjZtvacKZ_XtsekzWztmp_g-0kw==",
+    promoCode: "BIENVENIDA3D",
+    promoText: "10% OFF en tu primer pedido",
+  },
+
   // Indicadores rápidos bajo el hero
   stats: [
     { value: "270 mm", label: "Volumen máximo de pieza", detail: "Snapmaker U1 / A1 256 mm" },
