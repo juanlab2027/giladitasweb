@@ -1536,10 +1536,120 @@ textarea {
   transform: translateX(-50%) translateY(0);
 }
 
+/* ================== NEWSLETTER ================== */
+.newsletter-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.2rem;
+  align-items: center;
+  padding: 2.2rem;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255, 107, 43, 0.14), transparent 45%),
+    radial-gradient(circle at 8% 92%, rgba(34, 211, 238, 0.1), transparent 45%),
+    var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.newsletter-copy .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.newsletter-copy .section-sub {
+  margin-bottom: 1.1rem;
+}
+
+.newsletter-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.newsletter-perks li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.newsletter-perks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.newsletter-form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: rgba(11, 14, 20, 0.65);
+  border: 1px solid var(--border);
+}
+
+.nl-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nl-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.nl-footnote {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.newsletter-status {
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.newsletter-status.is-success {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: var(--text);
+}
+
+.newsletter-status.is-error {
+  background: rgba(255, 107, 43, 0.12);
+  border: 1px solid rgba(255, 107, 43, 0.45);
+  color: var(--text);
+}
+
+.newsletter-status strong {
+  color: var(--cyan);
+}
+
+.newsletter-status a {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--whatsapp);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* ================== RESPONSIVE ================== */
 @media (max-width: 1024px) {
   .hero-grid,
-  .quote-layout {
+  .quote-layout,
+  .newsletter-card {
     grid-template-columns: 1fr;
   }
 
@@ -1601,6 +1711,15 @@ textarea {
 }
 
 @media (max-width: 560px) {
+  .newsletter-card {
+    padding: 1.35rem;
+    gap: 1.35rem;
+  }
+
+  .newsletter-form {
+    padding: 1.15rem;
+  }
+
   .products-grid,
   .materials-grid,
   .process-grid,
