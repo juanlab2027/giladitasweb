@@ -27,7 +27,7 @@ window.SITE_CONFIG = {
   instagramUrl: "https://www.instagram.com/giladitas_3d/",
   tiktokHandle: "@giladitas_3d",
   tiktokUrl: "https://www.tiktok.com/@giladitas_3d",
-  email: "juanlab2001@gmail.com",
+  email: "info@giladitas3d.com.ar",
 
   currencySymbol: "$",
   currencyCode: "ARS",
