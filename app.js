@@ -575,6 +575,81 @@
     }
   }
 
+  // 11. Newsletter Brevo
+  function initNewsletter() {
+    const nl = cfg.newsletter;
+    const section = $("#newsletter");
+    const form = $("#newsletterForm");
+    const statusEl = $("#newsletterStatus");
+    const submitBtn = $("#nlSubmitBtn");
+    if (!section || !form || !statusEl || !submitBtn) return;
+    if (!nl || !nl.enabled || !nl.actionUrl) {
+      section.hidden = true;
+      return;
+    }
+
+    form.action = nl.actionUrl;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const emailInput = $("#nlEmail");
+      const nameInput = $("#nlName");
+      const interestInput = $("#nlInterest");
+      const email = (emailInput?.value || "").trim();
+      const name = (nameInput?.value || "").trim();
+      const interest = interestInput?.value || "Ambos";
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        statusEl.hidden = false;
+        statusEl.className = "newsletter-status is-error";
+        statusEl.textContent = "Ingresá un email válido para sumarte a la lista.";
+        emailInput?.focus();
+        return;
+      }
+
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sumándote...";
+      statusEl.hidden = true;
+
+      try {
+        const formData = new FormData();
+        formData.append("EMAIL", email);
+        if (name) formData.append("NOMBRE", name);
+        formData.append("INTERES", interest);
+        formData.append("email_address_check", "");
+        formData.append("locale", "es");
+
+        await fetch(nl.actionUrl, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors",
+        });
+
+        const code = nl.promoCode || "BIENVENIDA3D";
+        const waMsg = `Hola ${cfg.brandName}! Me sumé a la newsletter (${email}) y quiero usar mi código ${code} para el 10% OFF.`;
+        const waHref = buildWhatsAppUrl(waMsg);
+
+        statusEl.hidden = false;
+        statusEl.className = "newsletter-status is-success";
+        statusEl.innerHTML = `
+          ¡Listo${name ? ", " + escapeHtml(name) : ""}! Ya estás en la lista de ${escapeHtml(cfg.brandName)}.<br />
+          Usá el código <strong>${escapeHtml(code)}</strong> para tu 10% OFF en tu primer pedido.<br />
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer">Canjear ahora por WhatsApp →</a>
+        `;
+        form.reset();
+        showToast("¡Gracias por sumarte a Giladitas3D!");
+      } catch {
+        statusEl.hidden = false;
+        statusEl.className = "newsletter-status is-error";
+        statusEl.textContent = "Hubo un problema de conexión. Probá de nuevo en unos segundos o escribinos por WhatsApp.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+  }
+
   // Init
   hydrateBrand();
   renderStats();
@@ -587,4 +662,5 @@
   updateQuotePreview();
   bindEvents();
   initVisitCounter();
+  initNewsletter();
 })();
