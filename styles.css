@@ -1554,6 +1554,52 @@ textarea {
   transform: translateX(-50%) translateY(0);
 }
 
+/* ================== PROMO BAR ================== */
+.promo-bar {
+  background: linear-gradient(90deg, rgba(255, 107, 43, 0.22), rgba(34, 211, 238, 0.16));
+  border-bottom: 1px solid rgba(255, 107, 43, 0.35);
+  font-size: 0.85rem;
+}
+
+.promo-bar-inner {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.promo-bar-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.65rem;
+  text-align: center;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.promo-bar-badge {
+  display: inline-block;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0b0e14;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+}
+
+.promo-bar-cta {
+  color: var(--cyan);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.promo-bar-link:hover .promo-bar-cta {
+  color: #67e8f9;
+}
+
 /* ================== NEWSLETTER ================== */
 .newsletter-card {
   display: grid;
